@@ -1,19 +1,30 @@
 # PostPy
 
+[![CI](https://github.com/patricksmithlaravel/PostPy/actions/workflows/ci.yml/badge.svg)](https://github.com/patricksmithlaravel/PostPy/actions/workflows/ci.yml)
+[![Python 3.9 or newer](https://img.shields.io/badge/python-3.9%2B-3776ab)](pyproject.toml)
+[![MIT license](https://img.shields.io/badge/license-MIT-3776ab)](LICENSE)
+
 PostPy is a Postman-style API testing tool for Python. It runs collections of
 HTTP requests with assertions, keeps a request history, and serves mock APIs
 from a YAML file. You can drive it from the command line or from Python.
 
-## Features
+```text
+$ postpy run-collection examples/mock_api_tests.json --env-file examples/mock.env --quiet
 
-- Collections of requests in JSON or YAML, with `{{variable}}` placeholders
-- Assertions on status codes, response text and JSON fields, with a non-zero
-  exit code on failure so collections can run in CI
-- Environment files for switching base URLs, tokens and IDs
-- Per-collection request history
-- A mock server that serves endpoints, headers and conditional responses
-  from YAML
-- A small Python API (`PostPy`) for scripting the same things
+PASS  Health  GET /api/v1/health  -> 200 (1 ms)
+    ok  status_code  expected 200, got 200
+    ok  json_field_equals 'status'  expected 'healthy', got 'healthy'
+
+PASS  Missing Device  GET /api/v1/devices/invalid_device  -> 404 (0 ms)
+    ok  status_code  expected 404, got 404
+    ok  json_field_equals 'error'  expected 'Device not found', got 'Device not found'
+...
+8 passed, 0 failed
+```
+
+A failed assertion makes the command exit with status 1, so a collection can gate a CI job.
+
+[Install](#installation) · [Quick start](#quick-start) · [Collections](#collections) · [Python API](#python-api) · [Mock server](#mock-server) · [Development](#development)
 
 ## Installation
 
@@ -302,7 +313,8 @@ mypy                # type checks
 CI runs all of these on Python 3.9 to 3.14, then builds the package and runs
 the example collection against the example mock server.
 
-### Project Structure
+<details>
+<summary>Project structure</summary>
 
 ```
 postpy/
@@ -329,6 +341,8 @@ examples/                # Sample collections, env files and mock config
 tests/                   # pytest suite
 ```
 
+</details>
+
 ## Contributing
 
 1. Fork the repository
@@ -338,7 +352,7 @@ tests/                   # pytest suite
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
 
 ## Acknowledgments
 
